@@ -3,7 +3,6 @@ package com.redbadger.robot
 import com.redbadger.com.redbadger.planet.Mars
 import com.redbadger.com.redbadger.robot.Robot
 import io.mockk.Runs
-import io.mockk.confirmVerified
 import io.mockk.every
 import io.mockk.just
 import io.mockk.mockk

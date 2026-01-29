@@ -13,10 +13,10 @@ class ScenarioRunner {
         val scanner = Scanner(this.javaClass.classLoader.getResource("Scenario1").openStream())
 
         if (!scanner.hasNextInt()) return
-        val maxX = scanner.nextInt()
-        val maxY = scanner.nextInt()
+        val width = scanner.nextInt()
+        val height = scanner.nextInt()
 
-        val planet = Mars(maxX, maxY)
+        val planet = Mars(width, height)
 
         while (scanner.hasNext()) {
             if (!scanner.hasNextInt()) break
