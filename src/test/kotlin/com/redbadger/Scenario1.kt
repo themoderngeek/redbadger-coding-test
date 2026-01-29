@@ -25,6 +25,7 @@ class Scenario1 {
 
         val robot = Robot(mars, Pair(1,1), Robot.Orientation.EAST)
 
+        robot.turnRight()
 
     }
 }

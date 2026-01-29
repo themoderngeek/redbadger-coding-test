@@ -27,4 +27,23 @@ class RobotTest {
         every { mars.isWithinBounds(location) } returns false
         assertThrows<IllegalArgumentException> { Robot(mars, location, Robot.Orientation.EAST) }
     }
+
+    @Test
+    fun `Turning Right Should change the orientation 90 degrees to the right`() {
+        val mars = mockk<Mars>()
+        val location = Pair(1,1)
+        every { mars.isWithinBounds(location ) } returns true
+        val robot = Robot(mars, location, Robot.Orientation.NORTH)
+        assertEquals(Robot.Orientation.NORTH, robot.orientation)
+        robot.turnRight()
+        assertEquals(Robot.Orientation.EAST, robot.orientation)
+        robot.turnRight()
+        assertEquals(Robot.Orientation.SOUTH, robot.orientation)
+        robot.turnRight()
+        assertEquals(Robot.Orientation.WEST, robot.orientation)
+        robot.turnRight()
+        assertEquals(Robot.Orientation.NORTH, robot.orientation)
+        robot.turnRight()
+        assertEquals(Robot.Orientation.EAST, robot.orientation)
+    }
 }
