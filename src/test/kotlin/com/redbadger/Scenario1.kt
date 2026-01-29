@@ -66,6 +66,7 @@ class Scenario1 {
         robot2.moveForward()
         robot2.turnLeft()
         robot2.turnLeft()
+        assertEquals("3 3 N LOST", robot2.toString())
 
     }
 }

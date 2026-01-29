@@ -3,7 +3,9 @@ package com.redbadger.com.redbadger.robot
 import com.redbadger.com.redbadger.planet.Mars
 
 
-class Robot(planet: Mars, var location: Pair<Int, Int>, var orientation: Orientation) {
+class Robot(var planet: Mars, var location: Pair<Int, Int>, var orientation: Orientation) {
+
+    var isLost: Boolean = false
 
     init {
         if (!planet.isWithinBounds(location)) {
@@ -55,6 +57,10 @@ class Robot(planet: Mars, var location: Pair<Int, Int>, var orientation: Orienta
                 Pair(location.first - 1, location.second)
             }
         }
+
+        if (!planet.isWithinBounds(location)) {
+            isLost = true
+        }
     }
 
     override fun toString(): String {
@@ -64,6 +70,7 @@ class Robot(planet: Mars, var location: Pair<Int, Int>, var orientation: Orienta
             .append(location.second)
             .append(" ")
             .append(orientation.toString()[0])
+            .append(if (isLost) " LOST" else "")
             .toString()
     }
 
