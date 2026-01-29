@@ -3,6 +3,7 @@ package com.redbadger
 import com.redbadger.com.redbadger.planet.Mars
 import com.redbadger.com.redbadger.robot.Robot
 import kotlin.test.Test
+import kotlin.test.assertEquals
 
 class Scenario1 {
 
@@ -25,8 +26,25 @@ class Scenario1 {
 
         val robot = Robot(mars, Pair(1,1), Robot.Orientation.EAST)
 
+        //R
         robot.turnRight()
+        //F
         robot.moveForward()
+        //R
+        robot.turnRight()
+        //F
+        robot.moveForward()
+        //R
+        robot.turnRight()
+        //F
+        robot.moveForward()
+        //R
+        robot.turnRight()
+        //F
+        robot.moveForward()
+
+        //Expected Output 1 1 E
+        assertEquals("1 1 EAST", robot.toString())
 
     }
 }

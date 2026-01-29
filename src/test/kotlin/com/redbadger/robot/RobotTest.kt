@@ -90,4 +90,13 @@ class RobotTest {
         assertEquals(Robot.Orientation.WEST, unit.orientation)
         assertEquals(Pair(0,1), unit.location)
     }
+
+    @Test
+    fun `Robot should report its location in the format X Y Orientation`(){
+        val mars = mockk<Mars>()
+        val location = Pair(1,1)
+        every { mars.isWithinBounds(location ) } returns true
+        val unit = Robot(mars, Pair(1,1), Robot.Orientation.WEST)
+        assertEquals("1 1 WEST", unit.toString())
+    }
 }

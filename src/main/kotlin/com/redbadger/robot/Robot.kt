@@ -48,4 +48,14 @@ class Robot(planet: Mars, var location: Pair<Int, Int>, var orientation: Orienta
         }
     }
 
+    override fun toString(): String {
+        return StringBuilder()
+            .append(location.first)
+            .append(" ")
+            .append(location.second)
+            .append(" ")
+            .append(orientation)
+            .toString()
+    }
+
 }
