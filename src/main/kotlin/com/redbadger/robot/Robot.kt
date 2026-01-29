@@ -40,6 +40,8 @@ class Robot(var planet: Mars, var location: Pair<Int, Int>, var orientation: Ori
     }
 
     fun moveForward() {
+        if (isLost) return
+
         val newLocation = when (this.orientation) {
             Orientation.NORTH -> {
                 Pair(location.first, location.second + 1)
@@ -58,13 +60,15 @@ class Robot(var planet: Mars, var location: Pair<Int, Int>, var orientation: Ori
             }
         }
 
-        if (!planet.isWithinBounds(newLocation)) {
-            isLost = true
-            planet.leaveScent(location, orientation)
+        if (planet.isWithinBounds(newLocation)) {
+            location = newLocation
+        } else {
+            if(planet.hasScent(location, orientation)) {
+                return
+            } else
+                isLost = true
+                planet.leaveScent(location, orientation)
         }
-        
-        location = newLocation
-        
     }
 
     override fun toString(): String {

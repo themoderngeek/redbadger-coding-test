@@ -68,7 +68,7 @@ class Scenario1 {
         robot2.turnLeft()
         assertEquals("3 3 N LOST", robot2.toString())
 
-        val robot3 = Robot(mars, Pair(3,3), Robot.Orientation.SOUTH)
+        val robot3 = Robot(mars, Pair(0,3), Robot.Orientation.WEST)
 
         robot3.turnLeft()
         robot3.turnLeft()

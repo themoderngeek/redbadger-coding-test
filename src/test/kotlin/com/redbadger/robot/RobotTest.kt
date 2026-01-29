@@ -122,6 +122,8 @@ class RobotTest {
         val mars = mockk<Mars>()
         val location = Pair(1,1)
         every { mars.isWithinBounds(location ) } returns true
+        every { mars.hasScent(any(), any() ) } returns false
+        every { mars.leaveScent(any(), any()) } just Runs
         val unit = Robot(mars, Pair(1,1), Robot.Orientation.NORTH)
         val newLocation = Pair(1,2)
         every { mars.isWithinBounds(newLocation) } returns false
@@ -133,15 +135,29 @@ class RobotTest {
     fun `Robots moving outside of the bounds of the grid should leave a sent indicating the direction that is out of bounds`()  {
         val mars = mockk<Mars>()
         every { mars.leaveScent(any(), any()) } just Runs
+        every { mars.hasScent(any(), any() ) } returns false
+        val location = Pair(1,1)
+        every { mars.isWithinBounds(location ) } returns true
+        val unit = Robot(mars, Pair(1,1), Robot.Orientation.NORTH)
+        val newLocation = Pair(1,2)
+        every { mars.isWithinBounds(newLocation) } returns false
+        unit.moveForward()
+        verify { mars.leaveScent(location, Robot.Orientation.NORTH) }
+    }
+
+    @Test
+    fun `Robots should not move in a direction that contains a scent`()  {
+        val mars = mockk<Mars>()
+        every { mars.leaveScent(any(), any()) } just Runs
+        every { mars.hasScent(any(), any() ) } returns true
         val location = Pair(1,1)
         every { mars.isWithinBounds(location ) } returns true
         val unit = Robot(mars, Pair(1,1), Robot.Orientation.NORTH)
         val newLocation = Pair(1,2)
         every { mars.isWithinBounds(newLocation) } returns false
 
-
         unit.moveForward()
-        verify { mars.leaveScent(location, Robot.Orientation.NORTH) }
 
+        assertEquals(location, unit.location)
     }
 }

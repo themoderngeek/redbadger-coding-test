@@ -21,6 +21,10 @@ class Mars(val height: Int, val width: Int) {
         }
     }
 
+    fun hasScent(location: Pair<Int, Int>, orientation: Robot.Orientation): Boolean {
+        return grid[location.first][location.second][orientation.ordinal]
+    }
+
     fun isWithinBounds(location: Pair<Int, Int>): Boolean {
         return location.first in 0..height && location.second in 0..width
     }

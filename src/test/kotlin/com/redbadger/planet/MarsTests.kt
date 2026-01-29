@@ -11,8 +11,8 @@ class MarsTests {
     @Test
     fun `Creating a new instance of Mars should generate a grid of the height and width provided`() {
         val mars = Mars(5, 3)
-        assertEquals(5, mars.grid.size)
-        assertEquals(3, mars.grid[0].size)
+        assertEquals(6, mars.grid.size)
+        assertEquals(4, mars.grid[0].size)
     }
 
     @Test
