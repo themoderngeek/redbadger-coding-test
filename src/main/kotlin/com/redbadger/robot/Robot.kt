@@ -13,11 +13,11 @@ class Robot(var planet: Mars, var location: Pair<Int, Int>, var orientation: Ori
         }
     }
 
-    enum class Orientation {
-        NORTH,
-        EAST,
-        SOUTH,
-        WEST;
+    enum class Orientation(val orientationCode: String) {
+        NORTH("N"),
+        EAST("E"),
+        SOUTH("S"),
+        WEST("W");
 
         fun turnRight(): Orientation {
             val nextIndex = (this.ordinal + 1) % Orientation.entries.size
@@ -27,6 +27,13 @@ class Robot(var planet: Mars, var location: Pair<Int, Int>, var orientation: Ori
         fun turnLeft(): Orientation {
             val nextIndex = (this.ordinal + 3) % Orientation.entries.size
             return Orientation.entries[nextIndex]
+        }
+
+        companion object {
+            fun fromCode(code: String): Orientation {
+                return Orientation.entries.find { it.orientationCode == code }
+                    ?: throw IllegalArgumentException("Invalid direction code: $code")
+            }
         }
 
     }
@@ -77,7 +84,7 @@ class Robot(var planet: Mars, var location: Pair<Int, Int>, var orientation: Ori
             .append(" ")
             .append(location.second)
             .append(" ")
-            .append(orientation.toString()[0])
+            .append(orientation.orientationCode)
             .append(if (isLost) " LOST" else "")
             .toString()
     }
