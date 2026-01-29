@@ -3,7 +3,7 @@ package com.redbadger.com.redbadger.robot
 import com.redbadger.com.redbadger.planet.Mars
 
 
-class Robot(planet: Mars, val location: Pair<Int, Int>, var orientation: Orientation) {
+class Robot(planet: Mars, var location: Pair<Int, Int>, var orientation: Orientation) {
 
     init {
         if (!planet.isWithinBounds(location)) {
@@ -26,6 +26,26 @@ class Robot(planet: Mars, val location: Pair<Int, Int>, var orientation: Orienta
 
     fun turnRight() {
         orientation = orientation.turnRight()
+    }
+
+    fun moveForward() {
+        location = when (this.orientation) {
+            Orientation.NORTH -> {
+                Pair(location.first, location.second + 1)
+            }
+
+            Orientation.EAST -> {
+                Pair(location.first + 1, location.second)
+            }
+
+            Orientation.SOUTH -> {
+                Pair(location.first, location.second - 1)
+            }
+
+            Orientation.WEST -> {
+                Pair(location.first - 1, location.second)
+            }
+        }
     }
 
 }

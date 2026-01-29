@@ -46,4 +46,48 @@ class RobotTest {
         robot.turnRight()
         assertEquals(Robot.Orientation.EAST, robot.orientation)
     }
+
+    @Test
+    fun `Move Forward When Facing North Should increase the y coordinate`() {
+        val mars = mockk<Mars>()
+        val location = Pair(1,1)
+        every { mars.isWithinBounds(location ) } returns true
+        val unit = Robot(mars, Pair(1,1), Robot.Orientation.NORTH)
+        unit.moveForward()
+        assertEquals(Robot.Orientation.NORTH, unit.orientation)
+        assertEquals(Pair(1,2), unit.location)
+    }
+
+    @Test
+    fun `Move Forward When Facing East Should increase the x coordinate`() {
+        val mars = mockk<Mars>()
+        val location = Pair(1,1)
+        every { mars.isWithinBounds(location ) } returns true
+        val unit = Robot(mars, Pair(1,1), Robot.Orientation.EAST)
+        unit.moveForward()
+        assertEquals(Robot.Orientation.EAST, unit.orientation)
+        assertEquals(Pair(2,1), unit.location)
+    }
+
+    @Test
+    fun `Move Forward When Facing South Should decrease the y coordinate`() {
+        val mars = mockk<Mars>()
+        val location = Pair(1,1)
+        every { mars.isWithinBounds(location ) } returns true
+        val unit = Robot(mars, Pair(1,1), Robot.Orientation.SOUTH)
+        unit.moveForward()
+        assertEquals(Robot.Orientation.SOUTH, unit.orientation)
+        assertEquals(Pair(1,0), unit.location)
+    }
+
+    @Test
+    fun `Move Forward When Facing West Should decrease the x coordinate`() {
+        val mars = mockk<Mars>()
+        val location = Pair(1,1)
+        every { mars.isWithinBounds(location ) } returns true
+        val unit = Robot(mars, Pair(1,1), Robot.Orientation.WEST)
+        unit.moveForward()
+        assertEquals(Robot.Orientation.WEST, unit.orientation)
+        assertEquals(Pair(0,1), unit.location)
+    }
 }
