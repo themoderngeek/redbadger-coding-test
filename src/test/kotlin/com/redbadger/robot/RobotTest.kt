@@ -97,6 +97,6 @@ class RobotTest {
         val location = Pair(1,1)
         every { mars.isWithinBounds(location ) } returns true
         val unit = Robot(mars, Pair(1,1), Robot.Orientation.WEST)
-        assertEquals("1 1 WEST", unit.toString())
+        assertEquals("1 1 W", unit.toString())
     }
 }

@@ -15,6 +15,12 @@ class Scenario1 {
      * FRRFLLFFRRFLL
      * 0 3 W
      * LLFFFLFLFL
+     *
+     * 1 1 E
+     *
+     * 3 3 N LOST
+     *
+     * 2 3 S
      */
     @Test
     fun `Scenario 1 from Requirements`() {
@@ -43,8 +49,7 @@ class Scenario1 {
         //F
         robot.moveForward()
 
-        //Expected Output 1 1 E
-        assertEquals("1 1 EAST", robot.toString())
+        assertEquals("1 1 E", robot.toString())
 
     }
 }

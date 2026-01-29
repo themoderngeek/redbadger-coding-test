@@ -54,7 +54,7 @@ class Robot(planet: Mars, var location: Pair<Int, Int>, var orientation: Orienta
             .append(" ")
             .append(location.second)
             .append(" ")
-            .append(orientation)
+            .append(orientation.toString()[0])
             .toString()
     }
 
