@@ -5,6 +5,11 @@ import com.redbadger.com.redbadger.planet.Mars
 
 class Robot(planet: Mars,  val location: Pair<Int, Int>, val orientation: Orientation) {
 
+    init {
+        if (!planet.isWithinBounds(location)) {
+            throw IllegalArgumentException("Invalid Landing Location")
+        }
+    }
 
     enum class Orientation {
         NORTH,

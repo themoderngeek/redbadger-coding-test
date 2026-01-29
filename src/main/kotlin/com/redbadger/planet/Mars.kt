@@ -1,6 +1,6 @@
 package com.redbadger.com.redbadger.planet
 
-class Mars(height: Int, width: Int) {
+class Mars(val height: Int, val width: Int) {
 
     init {
         require(height in 0 ..50) {
@@ -12,5 +12,10 @@ class Mars(height: Int, width: Int) {
     }
 
     val grid = Array(height) { Array(width) { 0 } }
+
+
+    fun isWithinBounds(location: Pair<Int, Int>): Boolean {
+        return location.first in 0..height && location.second in 0..width
+    }
 
 }
