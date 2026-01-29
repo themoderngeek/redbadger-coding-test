@@ -51,5 +51,21 @@ class Scenario1 {
 
         assertEquals("1 1 E", robot.toString())
 
+        val robot2 = Robot(mars, Pair(3,2), Robot.Orientation.NORTH)
+
+        robot2.moveForward()
+        robot2.turnRight()
+        robot2.turnRight()
+        robot2.moveForward()
+        robot2.turnLeft()
+        robot2.turnLeft()
+        robot2.moveForward()
+        robot2.moveForward()
+        robot2.turnRight()
+        robot2.turnRight()
+        robot2.moveForward()
+        robot2.turnLeft()
+        robot2.turnLeft()
+
     }
 }

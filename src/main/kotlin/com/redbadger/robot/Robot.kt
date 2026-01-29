@@ -22,10 +22,19 @@ class Robot(planet: Mars, var location: Pair<Int, Int>, var orientation: Orienta
             return Orientation.entries[nextIndex]
         }
 
+        fun turnLeft(): Orientation {
+            val nextIndex = (this.ordinal + 3) % Orientation.entries.size
+            return Orientation.entries[nextIndex]
+        }
+
     }
 
     fun turnRight() {
         orientation = orientation.turnRight()
+    }
+
+    fun turnLeft() {
+        orientation = orientation.turnLeft()
     }
 
     fun moveForward() {

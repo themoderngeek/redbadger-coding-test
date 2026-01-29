@@ -48,6 +48,25 @@ class RobotTest {
     }
 
     @Test
+    fun `Turning Right Should change the orientation 90 degrees to the left`() {
+        val mars = mockk<Mars>()
+        val location = Pair(1,1)
+        every { mars.isWithinBounds(location ) } returns true
+        val robot = Robot(mars, location, Robot.Orientation.NORTH)
+        assertEquals(Robot.Orientation.NORTH, robot.orientation)
+        robot.turnLeft()
+        assertEquals(Robot.Orientation.WEST, robot.orientation)
+        robot.turnLeft()
+        assertEquals(Robot.Orientation.SOUTH, robot.orientation)
+        robot.turnLeft()
+        assertEquals(Robot.Orientation.EAST, robot.orientation)
+        robot.turnLeft()
+        assertEquals(Robot.Orientation.NORTH, robot.orientation)
+        robot.turnLeft()
+        assertEquals(Robot.Orientation.WEST, robot.orientation)
+    }
+
+    @Test
     fun `Move Forward When Facing North Should increase the y coordinate`() {
         val mars = mockk<Mars>()
         val location = Pair(1,1)
