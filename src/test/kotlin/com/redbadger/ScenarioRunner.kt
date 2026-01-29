@@ -40,5 +40,4 @@ class ScenarioRunner {
             println(robot)
         }
     }
-
 }
