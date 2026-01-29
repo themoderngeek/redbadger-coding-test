@@ -2,8 +2,12 @@ package com.redbadger.robot
 
 import com.redbadger.com.redbadger.planet.Mars
 import com.redbadger.com.redbadger.robot.Robot
+import io.mockk.Runs
+import io.mockk.confirmVerified
 import io.mockk.every
+import io.mockk.just
 import io.mockk.mockk
+import io.mockk.verify
 import org.junit.jupiter.api.assertThrows
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -123,5 +127,21 @@ class RobotTest {
         every { mars.isWithinBounds(newLocation) } returns false
         unit.moveForward()
         assertTrue(unit.isLost)
+    }
+
+    @Test
+    fun `Robots moving outside of the bounds of the grid should leave a sent indicating the direction that is out of bounds`()  {
+        val mars = mockk<Mars>()
+        every { mars.leaveScent(any(), any()) } just Runs
+        val location = Pair(1,1)
+        every { mars.isWithinBounds(location ) } returns true
+        val unit = Robot(mars, Pair(1,1), Robot.Orientation.NORTH)
+        val newLocation = Pair(1,2)
+        every { mars.isWithinBounds(newLocation) } returns false
+
+
+        unit.moveForward()
+        verify { mars.leaveScent(location, Robot.Orientation.NORTH) }
+
     }
 }

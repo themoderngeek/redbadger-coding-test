@@ -68,5 +68,20 @@ class Scenario1 {
         robot2.turnLeft()
         assertEquals("3 3 N LOST", robot2.toString())
 
+        val robot3 = Robot(mars, Pair(3,3), Robot.Orientation.SOUTH)
+
+        robot3.turnLeft()
+        robot3.turnLeft()
+        robot3.moveForward()
+        robot3.moveForward()
+        robot3.moveForward()
+        robot3.turnLeft()
+        robot3.moveForward()
+        robot3.turnLeft()
+        robot3.moveForward()
+        robot3.turnLeft()
+
+        assertEquals("2 3 S", robot3.toString())
+
     }
 }

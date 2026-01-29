@@ -1,5 +1,7 @@
 package com.redbadger.com.redbadger.planet
 
+import com.redbadger.com.redbadger.robot.Robot
+
 class Mars(val height: Int, val width: Int) {
 
     init {
@@ -11,8 +13,13 @@ class Mars(val height: Int, val width: Int) {
         }
     }
 
-    val grid = Array(height) { Array(width) { 0 } }
+    val grid = Array(height + 1) { Array(width + 1) { BooleanArray(4) } }
 
+    fun leaveScent(location: Pair<Int, Int>, orientation: Robot.Orientation) {
+        if (isWithinBounds(location)) {
+            grid[location.first][location.second][orientation.ordinal] = true
+        }
+    }
 
     fun isWithinBounds(location: Pair<Int, Int>): Boolean {
         return location.first in 0..height && location.second in 0..width
