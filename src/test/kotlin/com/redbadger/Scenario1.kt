@@ -1,0 +1,24 @@
+package com.redbadger
+
+import com.redbadger.com.redbadger.planet.Mars
+import kotlin.test.Test
+
+class Scenario1 {
+
+    /**
+     * 5 3
+     * 1 1 E
+     * RFRFRFRF
+     * 3 2 N
+     * FRRFLLFFRRFLL
+     * 0 3 W
+     * LLFFFLFLFL
+     */
+    @Test
+    fun `Scenario 1 from Requirements`() {
+
+        //Initialise the world
+        val mars = Mars(5, 3)
+
+    }
+}
