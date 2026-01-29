@@ -1,6 +1,7 @@
 package com.redbadger
 
 import com.redbadger.com.redbadger.planet.Mars
+import com.redbadger.com.redbadger.robot.Robot
 import kotlin.test.Test
 
 class Scenario1 {
@@ -19,6 +20,11 @@ class Scenario1 {
 
         //Initialise the world
         val mars = Mars(5, 3)
+
+        //Land a robot on Mars
+
+        val robot = Robot(mars, Pair(1,1))
+
 
     }
 }
