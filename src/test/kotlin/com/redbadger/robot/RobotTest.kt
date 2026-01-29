@@ -9,9 +9,10 @@ import kotlin.test.assertEquals
 class RobotTest {
 
     @Test
-    fun `Creating a new Instance sets the initial location`() {
+    fun `Creating a new Instance sets the initial location and orientation`() {
         val mars = mockk<Mars>()
-        val unit = Robot(mars, Pair(1,1))
+        val unit = Robot(mars, Pair(1,1), Robot.Orientation.EAST)
         assertEquals(Pair(1,1), unit.location)
+        assertEquals(Robot.Orientation.EAST, unit.orientation)
     }
 }

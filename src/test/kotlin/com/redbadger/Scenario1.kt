@@ -23,7 +23,7 @@ class Scenario1 {
 
         //Land a robot on Mars
 
-        val robot = Robot(mars, Pair(1,1))
+        val robot = Robot(mars, Pair(1,1), Robot.Orientation.EAST)
 
 
     }
